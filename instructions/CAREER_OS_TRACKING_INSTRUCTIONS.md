@@ -348,3 +348,58 @@ Run chat: https://chatgpt.com/c/6b2de440-b124-83e8-89c7-4a71f38de382
 - Do not apply, create accounts, contact recruiters or send messages.
 - Preserve user-managed statuses and existing useful notes.
 - When a source or tool is unavailable, record the limitation and continue only where safe and useful.
+
+
+## 14. Controlling reconciliation and verification rules (27 December 2026)
+
+This section is the latest controlling clarification. If any earlier section or automation prompt conflicts with it, follow this section. Keep the four GitHub directories as the sole source directory and Airtable Search Coverage as an inspection ledger only.
+
+### 14.1 Directory authority and legacy-table prohibition
+
+The four current committed Markdown files listed in Section 5 are the only authoritative employer/source universe. Before each vacancy-search run, fetch all four from the repository default branch and use their current content for company names, track membership, official careers URLs, discovery-source URLs, priority and cadence. The former Airtable directory tables are deleted and must not be read, queried, synced, recreated or used as fallback, including the legacy Job Boards & ATS table `tblGWF7MPDsfmawtv`. If a GitHub directory cannot be read, report the blocker and do not substitute stale Airtable data. Airtable Search Coverage records do not define or expand the employer universe.
+
+### 14.2 Mandatory Search Coverage reconciliation
+
+Search Coverage (`tblT3Dzd9eB06IVSM`) is a required final phase of every vacancy-search run, not an optional bookkeeping step. Before searching, read the existing relevant rows and map each source actually attempted to its existing record by exact Employer / Source name and Track. Keep an in-run ledger of the attempted source, exact page/URL, time/date, outcome, evidence and any requisition IDs.
+
+After discovery and verification, update every matching row for every source actually attempted, in batches of no more than 50. For each attempted row:
+- Set Last Checked to the run date, including failed attempts.
+- Set Last Run / Evidence to a concise, factual note naming the exact page/source inspected, what was accessible, result, and any blocker; include relevant requisition IDs.
+- Set Access Status based on the definitions in Section 10.
+- Set Last Successful Check to the run date only when the relevant scoped listing set was adequately and successfully inspected. Otherwise preserve its previous value.
+- Update Relevant Open Roles only when the complete relevant listing set was sufficiently inspected. Set zero only after a successful, adequately scoped search finds no relevant active roles. Leave the previous value unchanged for partial, blocked or inconclusive inspections.
+- Update Last New Vacancy only when a genuinely new relevant vacancy is confirmed on the official employer careers page or employer-specific official ATS.
+- Preserve cadence, priority, URLs and all other fields.
+
+Do not update rows for sources that were not attempted. If a source was attempted but no exact matching row exists, report the mismatch; do not create a duplicate or invent a record. For multi-track employers, update only the relevant track row(s) actually inspected. For a job-board/ATS directory entry, update that platform row only if the platform/source itself was inspected; employer-specific ATS requisition checks update the employer's row. Aggregator listings never count as verified open roles.
+
+If an Airtable update fails, refresh the affected record and retry once. If it still fails, report the exact record(s), field(s) and failure. Do not claim reconciliation succeeded unless Airtable confirms the writes. If interrupted before reconciliation is complete, mark the run Partial and identify unsynchronised rows. Never bulk-mark all sources as checked.
+
+### 14.3 Inspection outcome definitions
+
+- **Working:** the official source was opened and the relevant scoped listing set was inspectable.
+- **Partial / incomplete:** the source opened, but only selected requisitions, snippets, a subset of results, or an incomplete listing set could be inspected.
+- **Blocked:** explicit access denial or bot restriction.
+- **Temporary error:** timeout, server error or transient failure.
+- **Unverified URL:** missing, malformed or demonstrably non-official stored URL.
+- **Not checked:** no inspection attempt was made.
+
+Fetching one known requisition does not prove that the employer's complete relevant listing set was inspected. It cannot justify a zero-role count or a complete successful-check date. A search snippet, alert email or previously known URL alone is not a successful inspection.
+
+### 14.4 Strict vacancy verification gate for 2027 eligibility
+
+Before creating or promoting a vacancy into Job Tracker, verify from the official employer careers page or employer-specific ATS: active/open status; exact title; location; requisition ID where provided; active official application route; degree/discipline eligibility where stated; graduation/batch window where stated; experience requirements; employment type; internship/apprenticeship duration where applicable; and official deadline where stated.
+
+For Achutha, explicitly check 2027 graduation eligibility. Do not infer batch eligibility from words such as intern, apprentice, graduate or campus hire. If the official posting does not state a graduation window and no authoritative employer source confirms it, keep the lead in Watchlist and state the exact missing evidence. If a restricted degree list is given and Electrical Engineering is not clearly included, do not assume equivalence. Do not invent a hard requirement that the employer has not stated; mark it unknown and hold the lead outside Job Tracker until clarified. Do not mark a vacancy verified merely because its technical fit is strong. Existing verified records may remain, but rechecks must preserve the evidence and must not silently upgrade an unverified lead.
+
+### 14.5 Duplicate and user-state protection
+
+Before any Job Tracker or Watchlist write, read existing records and deduplicate by employer + requisition ID; if no requisition ID exists, use employer + role + location. Update an existing matching vacancy rather than creating a duplicate. Preserve user-managed statuses (Applying, Applied, Interview, Offer, Rejected, Closed) and user-entered notes. Applications records may be created only after Achutha confirms an actual submission or explicitly asks to record it. Never submit applications, create accounts, contact recruiters, send emails or send messages.
+
+### 14.6 Final audit and Run Logs
+
+At the end of every scheduled vacancy-search run, create exactly one Run Logs record. Reconcile Search Coverage first, then write Run Logs with accurate counts. Include per-lane attempted, successful, partial, blocked and error counts, plus Search Coverage rows attempted, updated and failed. Report new/updated/rejected vacancies and Watchlist changes accurately. Record zero counts when appropriate. Run Logs must reflect confirmed writes, not intended writes. If the run is interrupted before all coverage updates complete, mark it Partial and state exactly what remains unsynchronised.
+
+### 14.7 Weekly Career Intelligence boundary
+
+The Weekly Career Intelligence automation is a market-research workflow, not a replacement for the Daily Job Tracker's Sunday full vacancy-source sweep. It must use the GitHub company directories to select companies for research and must never read deleted Airtable directory tables. When it actually inspects an employer careers page, official ATS page or discovery-source page, it must apply the same evidence-based Search Coverage update rules above to that source, without claiming that a full vacancy search was completed unless it actually performed one. It must append exactly one Weekly Career Intelligence Run Logs record and preserve Company Intel records. It must not expand its purpose into a full vacancy-source sweep.
