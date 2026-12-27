@@ -50,7 +50,7 @@ Every three days, expand to recognised high-quality startups and the next tier o
 
 ### Full weekly sweep
 
-Once a week, sweep the complete employer universe in the three domain directories and the relevant job-board/ATS discovery directory. Include sources not covered in the daily or three-day passes and retry blocked/partial sources where sensible. The weekly sweep is not replaced by the daily top-employer pass.
+Once a week, sweep the complete employer universe in the three domain directories and the relevant job-board/ATS discovery directory in the GitHub repository (see Section 5). Include sources not covered in the daily or three-day passes and retry blocked/partial sources where sensible. The weekly sweep is not replaced by the daily top-employer pass.
 
 On days when a three-day or weekly pass is due, include those sources in addition to the daily priority pass. Use last-check dates and cadence records to avoid unnecessary repeat checks, unless a new lead or deadline justifies rechecking.
 
@@ -98,7 +98,27 @@ Recommend the correct resume track:
 
 Report why the role fits, gaps/risks, experience and eligibility, location, official pay/deadline when published, score, recommendation and direct application URL.
 
-## 5. Airtable — system of record
+## 5. GitHub — authoritative source for search directories
+
+Repository: `CA-Thyagaraju/Job-nhi-milega`  
+Repository URL: https://github.com/CA-Thyagaraju/Job-nhi-milega
+
+The GitHub repository is the single source of truth for the employer and discovery-source directories. **Do not use Airtable directory tables as the source of employer names, official career URLs, priority classifications, domain membership or job-board/ATS source details. Do not regenerate or overwrite the GitHub directories from Airtable.**
+
+Read these files from the repository's default branch before each relevant search run, and use their current committed contents:
+
+| Directory | Authoritative GitHub file |
+|---|---|
+| VLSI & Semiconductor companies | [`companies/vlsi-semiconductor/vlsi-semiconductor.md`](https://github.com/CA-Thyagaraju/Job-nhi-milega/blob/main/companies/vlsi-semiconductor/vlsi-semiconductor.md) |
+| Embedded & Electronics companies | [`companies/embedded-electronics/embedded-electronics.md`](https://github.com/CA-Thyagaraju/Job-nhi-milega/blob/main/companies/embedded-electronics/embedded-electronics.md) |
+| Controls & Robotics companies | [`companies/controls-robotics/controls-robotics.md`](https://github.com/CA-Thyagaraju/Job-nhi-milega/blob/main/companies/controls-robotics/controls-robotics.md) |
+| Job boards & ATS discovery sources | [`sources/job-boards-ats/job-boards-ats.md`](https://github.com/CA-Thyagaraju/Job-nhi-milega/blob/main/sources/job-boards-ats/job-boards-ats.md) |
+
+The corresponding README files provide directory-specific context and should be consulted when needed. Treat the committed Markdown files as authoritative even if Airtable contains older, incomplete or conflicting directory records. If a GitHub file cannot be accessed, report the access problem; do not silently fall back to an Airtable directory snapshot. Preserve the directory's classifications and official-URL rules when planning searches.
+
+GitHub is authoritative for directory configuration only. Airtable remains the operational system of record for vacancies, applications, company intelligence, run logs, watchlist leads and source-inspection coverage, as defined below.
+
+## 6. Airtable — operational system of record
 
 Base: **Career OS**  
 Base ID: `appcp6u2HcfqUg3SZ`  
@@ -115,15 +135,9 @@ Base URL: https://airtable.com/appcp6u2HcfqUg3SZ
 | Search Coverage | `tblT3Dzd9eB06IVSM` | Source inspection ledger and cadence registry |
 | Company Intel | `tblThj9ViukwHg7LF` | Company research maintained by the weekly intelligence workflow |
 
-Directory tables:
-- VLSI & Semiconductor: `tblC0K4rlx1AzZHCE`
-- Embedded & Electronics: `tblwZxIUvDtA3hUDb`
-- Controls & Robotics: `tblKDfY1TOYmf6z82`
-- Job Boards & ATS: `tblGWF7MPDsfmawtv`
+Do not use the former Airtable directory tables (`tblC0K4rlx1AzZHCE`, `tblwZxIUvDtA3hUDb`, `tblKDfY1TOYmf6z82`, `tblGWF7MPDsfmawtv`) as directory inputs. They are legacy copies and may be stale. Directory changes must be made in the GitHub Markdown files, not in Airtable. For Airtable operational tables, always read existing records before writing. Deduplicate and preserve existing information and user-managed state. Use the Airtable connector and exact table/field names or IDs. Never claim a write succeeded until Airtable confirms it.
 
-Always read existing records before writing. Deduplicate and preserve existing information and user-managed state. Use the Airtable connector and exact table/field names or IDs. Never claim a write succeeded until Airtable confirms it.
-
-## 6. Job Tracker rules
+## 7. Job Tracker rules
 
 Table: `Job Tracker` — `tblqFrgg7EniDUdEB`
 
@@ -165,7 +179,7 @@ For an existing record, update vacancy facts and Last Checked. Never overwrite a
 
 Do not create multiple records for the same requisition because it appears in multiple sources or lanes. Preserve the best-fitting track and link related application records.
 
-## 7. Watchlist rules
+## 8. Watchlist rules
 
 Table: `Watchlist` — `tblfRgvV2cwc8wozK`
 
@@ -181,7 +195,7 @@ Use Watchlist for leads that have not yet cleared official verification. Record:
 
 New unverified leads should normally use Watch Status = `Recheck`. Update to Verified only after official verification; use Discarded when the lead is invalid, expired or unsuitable. Do not promote a lead to Job Tracker until official verification is complete.
 
-## 8. Applications rules — strict user control
+## 9. Applications rules — strict user control
 
 Table: `Applications` — `tbl3Hq2YlbzAIbugk`
 
@@ -219,7 +233,7 @@ Keep the Application record linked to its canonical Job Tracker vacancy using Tr
 
 **Never** submit an application, create an account, complete an external form, send an email, contact a recruiter, send a LinkedIn message, or change a user's application status without explicit permission for that specific action. The search workflow is discovery, verification, analysis and recordkeeping only.
 
-## 9. Search Coverage registry — mandatory source-level audit
+## 10. Search Coverage registry — mandatory source-level audit
 
 Table: `Search Coverage` — `tblT3Dzd9eB06IVSM`
 
@@ -243,7 +257,7 @@ Update in batches of no more than 50 records. Only mark sources actually attempt
 
 Record counts of attempted, successful, blocked/errored/partial and updated coverage rows in Run Summary or Errors / Blockers. If synchronisation fails, state exactly what failed. Never infer success from snippets, email alerts, known URLs or prior runs.
 
-## 10. Run Logs — one record per run
+## 11. Run Logs — one record per run
 
 Table: `Run Logs` — `tblmWyEZwMaul0XQr`
 
@@ -285,7 +299,7 @@ The Run Summary should include:
 
 Do not append duplicate audit rows for retries unless the system has actually performed a separate run. Do not claim that the whole registry was checked if only a subset was inspected.
 
-## 11. Scheduled routines and current run references
+## 12. Scheduled routines and current run references
 
 ### Daily Job Tracker
 - Task ID: `6b2c0720c1c48191ab92fa7c5da6a136`
@@ -321,7 +335,7 @@ Run chat: https://chatgpt.com/c/6b2de440-b124-83e8-89c7-4a71f38de382
 - Applications: 0 records.
 - The latest completed daily report is the 27 December 2026 partial run described above. Refresh these counts and run details from Airtable/automation run data on future use; do not treat this snapshot as live state.
 
-## 12. Reporting and integrity rules
+## 13. Reporting and integrity rules
 
 - Report only what was actually found and verified.
 - Cite official sources for vacancy claims and include dates.
