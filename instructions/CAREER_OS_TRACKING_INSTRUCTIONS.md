@@ -403,3 +403,60 @@ At the end of every scheduled vacancy-search run, create exactly one Run Logs re
 ### 14.7 Weekly Career Intelligence boundary
 
 The Weekly Career Intelligence automation is a market-research workflow, not a replacement for the Daily Job Tracker's Sunday full vacancy-source sweep. It must use the GitHub company directories to select companies for research and must never read deleted Airtable directory tables. When it actually inspects an employer careers page, official ATS page or discovery-source page, it must apply the same evidence-based Search Coverage update rules above to that source, without claiming that a full vacancy search was completed unless it actually performed one. It must append exactly one Weekly Career Intelligence Run Logs record and preserve Company Intel records. It must not expand its purpose into a full vacancy-source sweep.
+
+
+## 15. Simplified candidate and Airtable architecture (28 December 2026)
+
+This section supersedes earlier candidate-profile, Airtable-table and Search Coverage requirements wherever they conflict. The goal is a portable, low-maintenance system with GitHub configuration and only three Airtable operational tables.
+
+### 15.1 Candidate profile source
+- Candidate identity, education, graduation year, CGPA, career lanes, geography, compensation and role preferences live in `CANDIDATE_PROFILE.md`.
+- Technical/project evidence lives in `CANDIDATE_BACKGROUND.md`.
+- These files are the candidate-specific source of truth. Do not duplicate a second profile here.
+- Read both files from the current default branch before each run. Time-sensitive details require freshness checks.
+- Do not publish private contact information, personal identifiers, credentials or sensitive data in this public repository.
+
+### 15.2 Airtable reduced to three operational tables
+
+| Table | ID | Purpose |
+|---|---|---|
+| Job Tracker | `tblqFrgg7EniDUdEB` | Vacancy records, official verification, fit and lifecycle status |
+| Applications | `tbl3Hq2YlbzAIbugk` | Applications the candidate confirms were submitted |
+| Run Logs | `tblmWyEZwMaul0XQr` | One auditable record per actual run |
+
+Do not use Airtable as an employer/source directory. GitHub directories define the search universe and source classifications.
+
+### 15.3 Retired supporting tables
+The following tables are no longer part of the intended workflow:
+- Watchlist — `tblfRgvV2cwc8wozK`
+- Search Coverage — `tblT3Dzd9eB06IVSM`
+- Company Intel — `tblThj9ViukwHg7LF`
+
+Do not read or write these tables in ordinary runs. Do not delete, empty, migrate or alter their historical records without separate explicit confirmation. Unverified leads should be reported in the run output with the missing evidence and URL; do not promote them into Job Tracker. Company intelligence belongs in the run report unless the user requests a separate GitHub artifact.
+
+### 15.4 Cadence and continuity without Search Coverage
+- Read the four GitHub directories on every run.
+- Use directory priority/tag classifications and documented daily, every-three-days and weekly cadence to choose the cohort.
+- Use recent Run Logs to identify which employers and sources were actually inspected. Do not infer inspection merely because a source appeared in a plan.
+- Include actual source URLs, employer names and outcomes in Run Logs to support cadence decisions and interrupted-run recovery.
+- Do not claim per-source Airtable coverage synchronisation; Search Coverage is retired from the active workflow.
+- If history is insufficient to establish whether a source is due, prefer a fresh inspection over an unsupported assumption, while preserving independent query budgets for all three lanes.
+
+### 15.5 Vacancy and application handling
+- Job Tracker contains only vacancies that clear the official verification gate in Section 14.4. Deduplicate by Company + Job ID, or Company + Role + Location where no ID exists.
+- Unverified or ambiguous leads remain outside Job Tracker and are listed in the run report.
+- Applications contains only user-confirmed submissions.
+- Preserve user-managed statuses and notes. Never apply, create accounts, contact recruiters, send emails or messages, or change application lifecycle state without explicit permission.
+
+### 15.6 Run logging
+Append exactly one Run Logs record for every actual run, including partial or failed runs. Include date, automation, status, each search lane and cadence tier attempted, exact employers/platforms actually inspected, new/updated/rejected counts, unverified leads and reasons, confirmed writes, blockers and incomplete scope. Do not add a separate Search Coverage update phase. Do not create Watchlist records. Do not claim full employer-universe coverage unless the full relevant GitHub cohort was actually inspected.
+
+### 15.7 Bootstrap requirements
+A fresh LLM must read, in order:
+1. `BOOTSTRAP.md`
+2. `CANDIDATE_PROFILE.md`
+3. `CANDIDATE_BACKGROUND.md`
+4. `instructions/CAREER_OS_TRACKING_INSTRUCTIONS.md`
+5. All four authoritative directory files.
+
+It must then connect to Airtable and read current Job Tracker, Applications and Run Logs state. No previous chat or in-memory run context is required.
