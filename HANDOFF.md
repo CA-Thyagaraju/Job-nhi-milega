@@ -102,7 +102,17 @@ At the end of every run, report:
 
 The next operator should be able to start again from Airtable and this repository without needing the previous conversation.
 
-## 8. What this repository does not provide
+## 8. Canonical run prompts
+
+The exact task prompts for the two Career OS workflows are version-controlled in the repository:
+- [Daily Job Tracker prompt](prompts/DAILY_JOB_TRACKER.md)
+- [Weekly Career Intelligence prompt](prompts/WEEKLY_CAREER_INTELLIGENCE.md)
+
+When running a workflow manually or recreating it on another platform, use the matching prompt verbatim as the task-level instruction, then follow the current repository operating instructions. These files are the portable equivalents of the task prompts used by the existing scheduled automations. If a prompt changes, update the corresponding scheduled automation prompt too; keep both copies aligned.
+
+The prompts define the task and boundaries, but do not carry account-specific credentials, Airtable authorisation, browser sessions or schedules. A different person's ChatGPT account will not inherit Achutha's automations or permissions merely by receiving this repository link.
+
+## 9. What this repository does not provide
 
 This repository defines the system, not the runtime. It does not contain Airtable credentials, browser sessions, search subscriptions, LLM API keys or scheduler configuration. A new LLM platform must independently connect authorised tools and configure its own schedule. Do not copy secrets into this public repository.
 
