@@ -2,6 +2,8 @@
 
 This is the entry point for any LLM, agent or human operator taking over Career OS. A fresh operator must be able to execute without prior conversation context.
 
+For cross-platform takeover and interrupted-run recovery, read [HANDOFF.md](HANDOFF.md) as part of onboarding. It explains how to reconstruct live state from Airtable and resume safely.
+
 ## 1. Read configuration in this order
 
 Read the current default-branch versions of:
