@@ -55,7 +55,7 @@ Do not discard a strong eligible role solely because salary is undisclosed. Dist
 - **Every three days:** recognised high-quality startups and next-tier strong MNCs.
 - **Sunday:** daily pass + due three-day cohort + full weekly sweep of all three company directories and relevant job-board/ATS discovery directory.
 
-Use GitHub directory classifications and recent Run Logs to determine which sources are due. If run history is insufficient to establish whether a source was actually inspected, prefer a fresh inspection over guessing. A planned query is not evidence that a source was checked.
+Use GitHub directory classifications, Search Coverage and recent Run Logs to determine which sources are due. Search Coverage is the operational source-inspection ledger; update it only after actually reaching and reviewing a source. If records are missing or stale, prefer a fresh inspection over guessing. A planned query is not evidence that a source was checked.
 
 Search employer career pages directly where possible. LinkedIn is permitted as a daily discovery source; Indeed is excluded. Other boards and specialist sites are discovery only. Verify every shortlisted vacancy on the official employer career page or employer-specific ATS. Do not claim a page was inspected unless it was actually reached and reviewed.
 
@@ -93,7 +93,7 @@ Show overall fit, relevance and gap severity separately. Gap severity is 10 for 
 
 Deadlines are first-class. Highlight verified roles closing within 14 days; sort roles with fewer than seven days remaining ahead of ordinary score order. Never invent a deadline or infer one from a posting date.
 
-## 8. Airtable — three active tables only
+## 8. Airtable — six active tables
 
 Base ID: `appcp6u2HcfqUg3SZ`  
 URL: https://airtable.com/appcp6u2HcfqUg3SZ
@@ -103,17 +103,19 @@ URL: https://airtable.com/appcp6u2HcfqUg3SZ
 | Job Tracker | `tblqFrgg7EniDUdEB` | Officially verified active vacancies and vacancy lifecycle |
 | Applications | `tbl3Hq2YlbzAIbugk` | Actual applications confirmed by the candidate |
 | Run Logs | `tblmWyEZwMaul0XQr` | One audit record per actual run |
+| Watchlist | `tblfRgvV2cwc8wozK` | Promising unverified vacancy leads awaiting recheck |
+| Search Coverage | `tblT3Dzd9eB06IVSM` | Employer/source inspection history, cadence and access health |
+| Company Intel | `tblThj9ViukwHg7LF` | Sourced company-level engineering, hiring, expansion and compensation intelligence |
 
-These are the only Airtable tables in the active Career OS workflow.
+All six tables are active in the operating workflow. Keep responsibilities distinct:
+- Job Tracker: officially verified active vacancies only.
+- Watchlist: promising unverified leads with discovery URL, exact evidence gap, last checked date and watch status. Promote only after official verification, then update the Watchlist item to prevent duplicate active tracking.
+- Search Coverage: source-inspection ledger. Update only after actual inspection, recording last checked, last successful check, access status, relevant open-role count, evidence and monitoring notes. Use with GitHub priorities and Run Logs to plan due sources.
+- Company Intel: sourced company-level engineering areas, hiring signals, compensation notes, priority locations and source URLs. Update when material evidence changes; distinguish confirmed facts from inference/speculation.
+- Applications: candidate-confirmed submissions only.
+- Run Logs: exactly one audit record per actual run.
 
-### Retired tables
-
-The following tables are retired and must not be read or written during ordinary runs:
-- Watchlist — `tblfRgvV2cwc8wozK`
-- Search Coverage — `tblT3Dzd9eB06IVSM`
-- Company Intel — `tblThj9ViukwHg7LF`
-
-They may still physically exist with historical records. Do not delete, empty, migrate or alter them without separate explicit user approval. Unverified leads belong in the run report, not a Watchlist table. Company intelligence belongs in the weekly report unless the user explicitly requests a separate GitHub artifact.
+Preserve historical records. Deduplicate before creating records. Do not delete or bulk-migrate existing data without separate explicit approval.
 
 Never use former Airtable directory tables as the company/source universe:
 - VLSI & Semiconductor — `tblC0K4rlx1AzZHCE`
@@ -121,7 +123,19 @@ Never use former Airtable directory tables as the company/source universe:
 - Controls & Robotics — `tblKDfY1TOYmf6z82`
 - Job Boards & ATS — `tblGWF7MPDsfmawtv`
 
-## 9. Job Tracker rules
+## 9. Watchlist rules
+
+Use Watchlist for promising discovery leads that cannot yet be promoted to Job Tracker. Record lead, company, role, location, discovery URL, exact reason unverified, last checked date and Watch Status. Deduplicate by employer + role + location + requisition ID when available; otherwise employer + role + location + discovery URL. Recheck leads when their source is due or new evidence appears. Promote only after official verification and update the Watchlist status. Never treat a Watchlist item as proof of eligibility or an active vacancy.
+
+## 10. Search Coverage rules
+
+Update Search Coverage only for employer/source pages actually reached and reviewed. Preserve the source record and update existing fields: track, source type, official careers URL, ATS/search URL, cadence, last checked, last successful check, access status, relevant open roles, last new vacancy, priority, last-run evidence and monitoring notes. Do not count planned searches, inaccessible pages or unreviewed snippets as successful checks. Create a source row only when a genuinely new employer/source belongs in the configured universe and no matching record exists. Use Search Coverage plus GitHub classifications and Run Logs to determine due checks.
+
+## 11. Company Intel rules
+
+Use Company Intel for sourced company-level intelligence, not individual vacancy records. Maintain company, official careers URL, priority location, engineering areas, hiring signals, compensation notes, last researched date and source URLs. Update existing company records when material evidence changes; create a record only for a relevant company with no existing record. Clearly label confirmed announcements versus inference/speculation. Do not fabricate compensation or hiring signals. Weekly Career Intelligence should refresh this table when it uncovers material, attributable evidence.
+
+## 12. Job Tracker rules
 
 Read existing records and all pages before writing. Create or update only officially verified active vacancies. Deduplicate by Company + Job ID; if no ID exists, use Company + Role + Location.
 
@@ -129,7 +143,7 @@ Populate the existing schema fields where available, including role, company, lo
 
 For existing records, update verified vacancy facts and Last Checked only. Never overwrite user-managed Status values such as Applying, Applied, Interview, Offer, Rejected or Closed. Mark Closed only when the official source confirms closure. Do not delete vacancy records. Do not create a vacancy record for an unverified lead.
 
-## 10. Applications — strict user control
+## 13. Applications — strict user control
 
 Applications contains only a submission the candidate confirms has actually been made, or explicitly asks to record. Never create an application record because a role was shortlisted, recommended, drafted or planned.
 
@@ -137,9 +151,9 @@ Before creating/updating, read existing records and deduplicate by Company + Job
 
 Never submit an application, create an external account, complete an application form, email, contact a recruiter, message on LinkedIn or change an application lifecycle status without explicit permission for that specific action.
 
-## 11. Run Logs — one record per run
+## 14. Run Logs — one record per run
 
-Append exactly one Run Logs record for every actual run, including partial or failed runs. Read recent Run Logs first for cadence and interrupted-run continuity.
+Append exactly one Run Logs record for every actual run, including partial or failed runs. Read recent Run Logs first for cadence and interrupted-run continuity. Record confirmed writes to Watchlist, Search Coverage and Company Intel in the log.
 
 Include available fields for:
 - Run date and automation name.
@@ -154,7 +168,7 @@ Include available fields for:
 
 Do not claim full-universe coverage unless the full relevant GitHub directory cohort was actually inspected. Never claim a write succeeded without Airtable confirmation. Do not add a separate Search Coverage update phase.
 
-## 12. Run reporting
+## 15. Run reporting
 
 Keep the report concise but auditable. Separate:
 1. New verified vacancies, ranked by deadline urgency and fit.
@@ -168,17 +182,17 @@ Keep the report concise but auditable. Separate:
 
 Do not repeat every unchanged vacancy in full each day. Do not claim zero roles unless the relevant scope was actually checked. Do not fabricate source coverage, results or completed work.
 
-## 13. Interrupted runs and recovery
+## 16. Interrupted runs and recovery
 
 On restart, read current Job Tracker, Applications and recent Run Logs before doing work. Determine which writes actually succeeded. Do not blindly replay a vacancy/application write or create duplicate audit records. Resume only work that is not already completed. If completion cannot be established, report uncertainty and inspect again.
 
-## 14. Weekly Career Intelligence boundary
+## 17. Weekly Career Intelligence boundary
 
 Weekly Career Intelligence is market research and planning, not a substitute for the Daily Job Tracker's Sunday full vacancy sweep. It researches hiring cycles, graduate hiring, company expansion, R&D/investment, compensation evidence, industry/technology shifts, career paths, skill gaps, learning priorities, portfolio projects and companies to watch.
 
-It may read Job Tracker for context and must append exactly one Run Logs record. It must not write to retired Airtable tables or duplicate the vacancy sweep. Any vacancy used as an example must be labelled as a lead unless officially verified.
+It may read Job Tracker, Watchlist, Search Coverage and Company Intel for context; refresh Company Intel when material sourced evidence is found; and must append exactly one Run Logs record. It must not duplicate the vacancy sweep. Any vacancy used as an example must be labelled as a lead unless officially verified.
 
-## 15. Integrity and privacy
+## 18. Integrity and privacy
 
 - Never invent candidate facts, metrics, experience, tool proficiency, eligibility or project ownership.
 - Use the latest user-provided CV as definitive for exact dates, titles and external wording.
