@@ -4,6 +4,8 @@ This is the entry point for any LLM, agent or human operator taking over Career 
 
 For cross-platform takeover and interrupted-run recovery, read [HANDOFF.md](HANDOFF.md) as part of onboarding. It explains how to reconstruct live state from Airtable and resume safely.
 
+Canonical run prompts are stored in [`prompts/DAILY_JOB_TRACKER.md`](prompts/DAILY_JOB_TRACKER.md) and [`prompts/WEEKLY_CAREER_INTELLIGENCE.md`](prompts/WEEKLY_CAREER_INTELLIGENCE.md). Use the matching prompt for the workflow being executed; do not assume another platform has imported this account's scheduled automations.
+
 ## 1. Read configuration in this order
 
 Read the current default-branch versions of:
