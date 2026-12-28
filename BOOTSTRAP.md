@@ -1,142 +1,97 @@
-# Career OS — Bootstrap & Handover
+# Career OS — Bootstrap Guide
 
-This file is the entry point for any LLM, agent, or human operator taking over the Career OS workflow. It is designed to make a fresh run possible without access to previous ChatGPT conversations or previous run context.
+This is the entry point for any LLM, agent or human operator taking over Career OS. A fresh operator must be able to execute without prior conversation context.
 
-## 1. Start here
+## 1. Read configuration in this order
+
+Read the current default-branch versions of:
+
+1. [Candidate Profile](CANDIDATE_PROFILE.md) — identity, education, eligibility and preferences.
+2. [Candidate Background](CANDIDATE_BACKGROUND.md) — technical and project evidence.
+3. [Operating Instructions](instructions/CAREER_OS_TRACKING_INSTRUCTIONS.md) — execution, scoring, verification, Airtable and safety rules.
+4. [VLSI & Semiconductor directory](companies/vlsi-semiconductor/vlsi-semiconductor.md).
+5. [Embedded & Electronics directory](companies/embedded-electronics/embedded-electronics.md).
+6. [Controls & Robotics directory](companies/controls-robotics/controls-robotics.md).
+7. [Job Boards & ATS directory](sources/job-boards-ats/job-boards-ats.md).
 
 Repository: https://github.com/CA-Thyagaraju/Job-nhi-milega
 
-Before doing any work:
+Do not rely on a previous chat, cached copy, old summary or previous run's in-memory context. If a required file cannot be read, report the exact blocker and do not substitute stale data.
 
-1. Read `instructions/CAREER_OS_TRACKING_INSTRUCTIONS.md` in full. It contains the candidate profile, search strategy, eligibility rules, scoring, Airtable schema, write safeguards, and reporting requirements.
-2. Read all four authoritative directory files from the default branch:
-   - `companies/vlsi-semiconductor/vlsi-semiconductor.md`
-   - `companies/embedded-electronics/embedded-electronics.md`
-   - `companies/controls-robotics/controls-robotics.md`
-   - `sources/job-boards-ats/job-boards-ats.md`
-3. Consult directory-specific README files when the directory structure or classifications need clarification.
-4. Treat the latest committed GitHub contents as authoritative. Do not rely on cached copies, previous chat summaries, or Airtable legacy directory tables.
+## 2. Source-of-truth hierarchy
 
-If any required file cannot be read, report the exact failure and do not silently substitute stale data.
+- **GitHub:** candidate profile, candidate background, workflow configuration, employer universe, source directories and classifications.
+- **Airtable:** only live vacancy records, confirmed application records and run audit records.
+- **Official employer careers pages / employer-specific ATS:** vacancy verification authority.
+- **LinkedIn and job boards:** discovery leads only, subject to source exclusions and operating instructions.
 
-## 2. Candidate profile and personalisation
+The LLM is the execution layer. It reads current configuration and operational state, performs discovery and verification, then writes permitted changes. No prior conversation is required.
 
-The authoritative search profile is in Section 1 of `instructions/CAREER_OS_TRACKING_INSTRUCTIONS.md`. Read it before searching or scoring roles.
+## 3. Airtable operational model
 
-Do not assume that the operator has access to the candidate's CV, LinkedIn profile, previous conversations, or any additional personal information. Do not invent skills, experience, projects, eligibility, preferences, or achievements. Use only facts present in the current repository, user-provided material, or explicitly authorised connected sources.
-
-If more detailed resume evidence is needed to assess a role, ask the user to provide or connect the relevant CV/profile source. Do not infer a complete skills profile from the degree or the company directories.
-
-## 3. System architecture and sources of truth
-
-The system has two persistent sources of truth:
-
-- **GitHub:** employer and discovery-source universe, directory classifications, official careers URLs, and operating instructions.
-- **Airtable:** live operational state, including vacancy records, applications, watchlist leads, source inspection history, company intelligence, and run logs.
-
-The LLM is the execution layer. It reads the current configuration and operational state, performs searches and verification, and writes only permitted changes.
-
-Never treat a previous conversation or previous run as required state. Previous run history is useful only when it is present in Airtable or explicitly supplied by the user.
-
-## 4. Airtable connection
-
-Base: Career OS  
-Base ID: `appcp6u2HcfqUg3SZ`  
-Base URL: https://airtable.com/appcp6u2HcfqUg3SZ
-
-Operational tables:
+Base: Career OS — `appcp6u2HcfqUg3SZ`  
+URL: https://airtable.com/appcp6u2HcfqUg3SZ
 
 | Table | ID | Purpose |
 |---|---|---|
 | Job Tracker | `tblqFrgg7EniDUdEB` | Officially verified active vacancies |
-| Applications | `tbl3Hq2YlbzAIbugk` | User-confirmed applications only |
-| Company Intel | `tblThj9ViukwHg7LF` | Company and market intelligence |
-| Run Logs | `tblmWyEZwMaul0XQr` | One audit record per run |
-| Watchlist | `tblfRgvV2cwc8wozK` | Unverified discovery leads |
-| Search Coverage | `tblT3Dzd9eB06IVSM` | Source inspection ledger and cadence state |
+| Applications | `tbl3Hq2YlbzAIbugk` | Actual user-confirmed submissions |
+| Run Logs | `tblmWyEZwMaul0XQr` | One audit record per actual run |
 
-The operator must have an authorised Airtable connector or equivalent API access to read and write the operational tables. A GitHub link alone does not grant Airtable access.
+The intended active model contains only these three tables. Watchlist, Search Coverage and Company Intel are retired from the active workflow. They may still physically exist with historical data; do not read, write, delete or migrate them without explicit user approval. Unverified leads belong in the run report, not Job Tracker. Never use Airtable as the company/source directory.
 
-Do not use these retired Airtable directory tables as source inputs:
+Do not use the former Airtable directory tables as source inputs:
 - `tblC0K4rlx1AzZHCE`
 - `tblwZxIUvDtA3hUDb`
 - `tblKDfY1TOYmf6z82`
 - `tblGWF7MPDsfmawtv`
 
-## 5. Required capabilities
+A GitHub link does not grant Airtable access. The operator needs its own authorised connector/API access.
 
-A complete execution environment needs:
+## 4. Required capabilities
 
-- Read access to the GitHub repository.
+A complete run needs:
+- GitHub read access.
 - Web search and/or browser access for discovery.
-- Browser or direct HTTP access to official employer careers pages and employer-specific ATS pages.
-- An authorised Airtable connection for operational reads and writes.
-- A scheduler if recurring daily/weekly runs are required.
+- Browser access to official employer careers pages and employer-specific ATS.
+- Airtable read/write access to the three active tables.
+- A scheduler for recurring runs.
 
-Tool names and connector implementations may differ across LLM products. Use equivalent capabilities, but preserve the verification and write rules in the operating instructions. Never claim a tool or integration was used unless it was actually available and used.
+Tool names differ between LLM products. Use equivalent capabilities without claiming unavailable integrations.
 
-## 6. Fresh-run procedure
+## 5. Fresh-run execution sequence
 
-For every run:
+1. Read all seven configuration files listed in Section 1.
+2. Read current Job Tracker, Applications and recent Run Logs records. Retrieve all pages.
+3. Determine daily, three-day and weekly cohorts from GitHub directory tags/priorities and recent Run Logs. If history is insufficient, prefer a fresh inspection over guessing.
+4. Search the three technical lanes independently with fair query/source budgets.
+5. Use job boards/LinkedIn only for discovery; verify each vacancy on official employer careers or employer-specific ATS.
+6. Check active status, title, location, requisition ID, degree and 2027 eligibility, experience, employment type/duration, deadline and application route where published.
+7. Score only after eligibility review. Keep relevance and gap severity separate.
+8. Deduplicate against Job Tracker. Preserve user-managed status and notes.
+9. Add only verified active vacancies to Job Tracker. Keep unverified leads in the run report. Create Applications records only after confirmed submission.
+10. Append exactly one Run Logs record for the actual run, including partial/failed runs, actual sources checked, confirmed writes and blockers.
+11. Report verified vacancies, unverified leads, rejections, coverage actually achieved and limitations.
 
-1. **Bootstrap configuration:** read this file, the complete operating instructions, and all four directory files.
-2. **Read persistent state:** inspect relevant Airtable records, including Search Coverage and existing Job Tracker records. Read Watchlist and Applications when the run may affect them. Read Run Logs as needed for audit context.
-3. **Determine scope:** use the operating instructions and Search Coverage cadence/priority fields to identify due sources. Run the three technical lanes independently. Include daily priority sources and any due three-day or weekly tier.
-4. **Discover:** search the relevant employer careers pages and approved discovery sources. Respect the source hierarchy and exclusions.
-5. **Verify:** verify each candidate vacancy on the official employer careers page or employer-specific ATS. Confirm active status, exact title, location, requisition ID, degree and graduation eligibility, experience, dates, and application route where published.
-6. **Assess:** score only after checking eligibility. Keep technical relevance, gap severity, and overall match score distinct. Apply the recommendation thresholds in the operating instructions.
-7. **Deduplicate:** compare against Job Tracker by Company + Job ID, or Company + Role + Location when no ID exists. Check Watchlist to avoid duplicate leads.
-8. **Write conservatively:** add only verified active vacancies to Job Tracker; use Watchlist for unverified leads; create an Applications record only after the candidate confirms submission. Preserve user-managed statuses and existing useful notes.
-9. **Reconcile coverage:** update only Search Coverage rows for sources actually attempted. Do not mark an entire registry checked when only a subset was inspected. Follow the batch limit and all success/partial/error rules in the operating instructions.
-10. **Audit:** append exactly one Run Logs record for the run, including partial or failed runs. Report actual source coverage and write outcomes.
-11. **Report:** distinguish verified facts, unverified leads, inference, blockers, and actions completed. Never claim a write succeeded without confirmation from Airtable.
+## 6. Recovery and interrupted runs
 
-## 7. Recovery and interrupted runs
+Treat Airtable as the persistent record of completed writes. If interrupted:
+- Read Airtable first to determine which writes succeeded.
+- Inspect recent Run Logs to determine whether this run was already logged.
+- Do not blindly replay writes or create duplicate vacancy/application/log records.
+- Re-run verification where evidence is missing or stale.
+- Report partial completion accurately.
 
-- Treat Airtable as the persistent record of completed writes and source inspection state.
-- If a run is interrupted, first inspect Airtable to determine which writes actually succeeded. Do not blindly replay the entire write sequence.
-- Re-run searches or verification where evidence is missing or stale. Do not mark an inspection successful based only on a prior URL or search snippet.
-- If a write response is ambiguous, read the relevant record before retrying.
-- Preserve user-managed lifecycle statuses and never create duplicate vacancy, application, or run-log records.
-- If the operator cannot determine whether a run was already logged, inspect Run Logs before creating another record.
-- Report partial completion accurately. Do not convert an incomplete run into a successful one merely to make the audit look tidy.
+## 7. User-control and safety boundaries
 
-## 8. User-control and safety boundaries
+Never submit applications, create external accounts, complete forms, send emails, contact recruiters, message on LinkedIn or change user-managed application statuses without explicit, specific permission.
 
-The workflow is for discovery, verification, assessment, and recordkeeping. It does not authorise the operator to:
+Never invent candidate facts, eligibility, salary, deadlines, source attempts or write success.
 
-- Submit job applications.
-- Create external accounts or complete application forms.
-- Send emails or contact recruiters.
-- Send LinkedIn messages.
-- Change user-managed application statuses.
-- Invent candidate facts or claim eligibility that the official listing does not establish.
+## 8. Recurring schedule
 
-These actions require explicit, specific user permission.
+Schedules are platform-specific and are not recreated by importing this repository. A new platform must configure its own scheduler and credentials. Use daily top-tier pass, every-three-days startup/next-tier pass and Sunday full weekly sweep as described in the operating instructions.
 
-## 9. Recurring schedule
+## 9. Privacy
 
-The current ChatGPT automations are documented in Section 12 of the operating instructions. Their task IDs and schedules are platform-specific and are not automatically recreated by importing this repository into another LLM.
-
-A new platform must configure its own scheduler and credentials. Recommended cadence:
-- Daily: top-tier MNC/employer pass.
-- Every three days: high-quality startups and next-tier MNCs.
-- Weekly: full employer and discovery-source sweep, in addition to the daily pass.
-
-Use the exact current cadence and due-source rules in the operating instructions and Airtable Search Coverage registry.
-
-## 10. Completion checklist
-
-A run is not complete merely because searches returned results. Before reporting completion, confirm:
-
-- [ ] Operating instructions and all four directory files were read.
-- [ ] Relevant Airtable state was read.
-- [ ] Three search lanes were handled independently.
-- [ ] Vacancy eligibility and official status were checked.
-- [ ] Duplicates and existing user-managed statuses were protected.
-- [ ] Search Coverage reflects only sources actually attempted.
-- [ ] Airtable write outcomes were confirmed.
-- [ ] Exactly one Run Logs record was appended.
-- [ ] Any incomplete scope, blockers, or failed writes were disclosed.
-
-**Primary rule:** when uncertain, preserve existing data, avoid unsupported claims, and report the uncertainty rather than guessing.
+This repository is public and contains candidate-specific professional information. Do not add phone numbers, email addresses, home address, government identifiers, credentials, private application answers or other sensitive data. If the candidate no longer wants this profile public, move candidate files to a private configuration store and update these references.
