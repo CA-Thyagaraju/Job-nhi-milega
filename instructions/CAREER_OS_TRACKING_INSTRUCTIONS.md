@@ -21,10 +21,10 @@ If a required file cannot be read, report the exact blocker and do not substitut
 ## 2. Source-of-truth architecture
 
 - **GitHub** is authoritative for candidate profile, candidate technical background, operating rules, employer universe, source universe and classifications.
-- **Airtable** is used only for verified vacancies, user-confirmed applications and run audit records.
+- **Airtable** is the operational state store: verified vacancies, user-confirmed applications, run audit records, unverified leads, source-inspection history and sourced company intelligence.
 - **Official employer career pages and employer-specific ATS requisitions** are authoritative for vacancy verification.
 - **LinkedIn and job boards** are discovery sources only. Never treat a discovery listing as verified until the official source confirms it.
-- Never use Airtable as a company/source directory.
+- GitHub remains authoritative for the configured employer/source universe; Airtable Search Coverage records actual inspections, and Company Intel stores sourced company-level findings. Do not use Airtable to replace or redefine the GitHub directory.
 
 ## 3. Search lanes and role scope
 
