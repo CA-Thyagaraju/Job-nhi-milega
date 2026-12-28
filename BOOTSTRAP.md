@@ -37,8 +37,11 @@ URL: https://airtable.com/appcp6u2HcfqUg3SZ
 | Job Tracker | `tblqFrgg7EniDUdEB` | Officially verified active vacancies |
 | Applications | `tbl3Hq2YlbzAIbugk` | Actual user-confirmed submissions |
 | Run Logs | `tblmWyEZwMaul0XQr` | One audit record per actual run |
+| Watchlist | `tblfRgvV2cwc8wozK` | Unverified vacancy leads awaiting recheck |
+| Search Coverage | `tblT3Dzd9eB06IVSM` | Employer/source inspection history, cadence and access health |
+| Company Intel | `tblThj9ViukwHg7LF` | Company-level engineering, hiring, expansion and compensation intelligence |
 
-The intended active model contains only these three tables. Watchlist, Search Coverage and Company Intel are retired from the active workflow. They may still physically exist with historical data; do not read, write, delete or migrate them without explicit user approval. Unverified leads belong in the run report, not Job Tracker. Never use Airtable as the company/source directory.
+All six tables are active in the operating architecture. Job Tracker remains restricted to officially verified active vacancies; unverified leads go to Watchlist with their evidence gap. Search Coverage records actual employer/source inspections and is used to plan due checks. Company Intel stores sourced company-level research and is refreshed when meaningful evidence changes. Run Logs remains the audit trail, with exactly one record per actual run. Preserve historical records and deduplicate before writing.
 
 Do not use the former Airtable directory tables as source inputs:
 - `tblC0K4rlx1AzZHCE`
@@ -62,16 +65,17 @@ Tool names differ between LLM products. Use equivalent capabilities without clai
 ## 5. Fresh-run execution sequence
 
 1. Read all seven configuration files listed in Section 1.
-2. Read current Job Tracker, Applications and recent Run Logs records. Retrieve all pages.
-3. Determine daily, three-day and weekly cohorts from GitHub directory tags/priorities and recent Run Logs. If history is insufficient, prefer a fresh inspection over guessing.
+2. Read current Job Tracker, Applications, Watchlist, Search Coverage, Company Intel and recent Run Logs records. Retrieve all pages.
+3. Determine daily, three-day and weekly cohorts from GitHub directory tags/priorities, Search Coverage and recent Run Logs. If history is insufficient, prefer a fresh inspection over guessing.
 4. Search the three technical lanes independently with fair query/source budgets.
 5. Use job boards/LinkedIn only for discovery; verify each vacancy on official employer careers or employer-specific ATS.
 6. Check active status, title, location, requisition ID, degree and 2027 eligibility, experience, employment type/duration, deadline and application route where published.
 7. Score only after eligibility review. Keep relevance and gap severity separate.
 8. Deduplicate against Job Tracker. Preserve user-managed status and notes.
-9. Add only verified active vacancies to Job Tracker. Keep unverified leads in the run report. Create Applications records only after confirmed submission.
-10. Append exactly one Run Logs record for the actual run, including partial/failed runs, actual sources checked, confirmed writes and blockers.
-11. Report verified vacancies, unverified leads, rejections, coverage actually achieved and limitations.
+9. Add only verified active vacancies to Job Tracker. Store promising unverified leads in Watchlist with the exact evidence gap and discovery URL; update or close existing leads when rechecked.
+10. Update Search Coverage only for sources actually inspected, recording check outcome, access status, relevant open-role count and evidence. Refresh Company Intel when new, material company-level evidence is found; retain source URLs and research date. Create Applications records only after confirmed submission.
+11. Append exactly one Run Logs record for the actual run, including partial/failed runs, actual sources checked, confirmed writes and blockers.
+12. Report verified vacancies, unverified leads, rejections, coverage actually achieved and limitations.
 
 ## 6. Recovery and interrupted runs
 
